@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이루프 주식회사</title>
+<meta name="claude:search" content="데이루프 주식회사(dayloop Inc.) 회사 홈페이지 초안. 의원용 전자차트(EMR) 데이루프 소개, 회사 정보, 전자공고, 문의처를 한 페이지에 담았다. 처음부터 끝까지 검정 바탕에 굵고 큰 제목과 작은 본문을 왼쪽 정렬로 놓은 우주 기업 느낌의 회사 소개 페이지다. Company website draft, landing page.">
+<meta name="description" content="데이루프 주식회사는 의원에서 쓰는 전자차트(EMR) 데이루프를 만드는 소프트웨어 회사입니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 배치 생각: 스페이스X처럼 처음부터 끝까지 검정. 굵고 큰 제목, 작고 또렷한 본문, 영문·숫자는 DIN 계열 글자체. 왼쪽 정렬. 장식 없음. 한 가지 모습만 쓴다. */
+:root {
+  --black: #000000;
+  --text: #f0f0fa;
+  --dim: #a3a3ad;
+  --line: #24242a;
+  --font: "Barlow", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--black); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 1px solid var(--text); outline-offset: 5px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+/* 첫 화면 */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; min-height: 88px; }
+.top .home img { display: block; height: 20px; width: auto; }
+.nav { display: flex; gap: 36px; flex-wrap: wrap; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; }
+.nav a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-bottom-color: var(--text); }
+.stage { padding: 150px 0 120px; }
+.stage img { width: min(760px, 100%); height: auto; display: block; }
+.stage h1 { margin-top: 110px; font-size: clamp(34px, 5vw, 60px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.stage p { margin-top: 18px; max-width: 30em; }
+
+/* 본문 */
+.row { border-top: 1px solid var(--line); }
+.row .wrap { padding-top: 120px; padding-bottom: 120px; }
+.row h2 { font-size: clamp(30px, 4.2vw, 50px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 28px; }
+.say, .plain, .note { max-width: 34em; }
+.say + .say, .plain + .plain, .say + .note { margin-top: 14px; }
+.note, .fine { color: var(--dim); }
+.fine { font-size: 14px; }
+
+.facts { max-width: 720px; border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 2px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--dim); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.95; }
+
+address { font-style: normal; margin-top: 18px; color: var(--dim); font-size: 14px; letter-spacing: 0.02em; max-width: 40em; }
+
+.mail { display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--text); padding: 16px 34px; overflow-wrap: anywhere; }
+.mail:hover { background: var(--text); color: var(--black); }
+
+footer { border-top: 1px solid var(--line); color: var(--dim); }
+footer .wrap { padding-top: 44px; padding-bottom: 56px; font-size: 13px; letter-spacing: 0.04em; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+footer img { height: 16px; width: auto; display: block; }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 22px; }
+  .top { min-height: 68px; padding: 10px 0; }
+  .nav { gap: 22px; font-size: 13px; }
+  .stage { padding: 84px 0 80px; }
+  .stage h1 { margin-top: 64px; }
+  .row .wrap { padding-top: 76px; padding-bottom: 76px; }
+  .facts div { grid-template-columns: 5.5em minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <a class="home" href="#top" aria-label="데이루프 처음으로"><img src="logo-white.svg" alt="DAYLOOP" width="111" height="20"></a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#product">제품</a>
+        <a href="#company">회사</a>
+        <a href="#notice">공고</a>
+        <a href="#contact">문의</a>
+      </nav>
+    </div>
+    <div class="stage">
+      <img src="logo-white.svg" alt="DAYLOOP" width="1725" height="310">
+      <h1>병원의 하루를 하나의 흐름으로</h1>
+      <p>데이루프는 의원에서 쓰는 전자차트(EMR)를 만드는 회사입니다.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="row" id="product">
+    <div class="wrap">
+      <h2>제품</h2>
+      <div>
+        <p class="say">데이루프는 의원에서 쓰는 전자차트(EMR)입니다.</p>
+        <p class="say">접수, 진료 기록, 처방, 수납, 청구. 병원의 하루에 필요한 일을 한 프로그램 안에서 끊기지 않게 잇습니다.</p>
+        <p class="note">지금 개발하고 있는 제품입니다. 아직 판매하거나 제공하고 있지 않습니다. 출시 일정이 정해지면 이 홈페이지에 알리겠습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="wrap">
+      <h2>만드는 사람</h2>
+      <div>
+        <p class="plain">진료하는 의사와 개발자가 함께 만듭니다. 진료실에서 실제로 불편했던 일부터 고칩니다.</p>
+        <p class="plain">환자 정보를 다루는 프로그램인 만큼, 관련 법과 기준을 지키는 일을 가장 앞에 둡니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="company">
+    <div class="wrap">
+      <h2>회사</h2>
+      <dl class="facts">
+        <div><dt>상호</dt><dd>데이루프 주식회사 (dayloop Inc.)</dd></div>
+        <div><dt>대표자</dt><dd>박세홍</dd></div>
+        <div><dt>설립일</dt><dd>2026년 12월 11일</dd></div>
+        <div><dt>본점</dt><dd>충청북도 청주시 서원구 서원서로 30-23, 3층 씨21존(모충동)</dd></div>
+        <div><dt>하는 일</dt><dd>응용 소프트웨어 개발 및 공급, 시스템 소프트웨어 개발 및 공급, 컴퓨터 프로그래밍 서비스</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="row" id="notice">
+    <div class="wrap">
+      <h2>공고</h2>
+      <div>
+        <p class="plain">지금 올라와 있는 공고가 없습니다.</p>
+        <p class="plain fine">데이루프 주식회사의 공고는 정관 제4조에 따라 이 홈페이지에 올립니다. 전산장애 등 부득이한 사유로 홈페이지에 공고할 수 없을 때는 아시아경제신문에 올립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="about" lang="en">
+    <div class="wrap">
+      <h2>English</h2>
+      <div>
+        <p class="plain">dayloop Inc. is a software company based in Cheongju, Republic of Korea, founded in December 2026. We are building dayloop, an electronic medical record (EMR) system for clinics in Korea. It covers patient reception, charting, prescriptions, payment and insurance claims in one flow.</p>
+        <p class="plain">The product is under development and has not been released yet.</p>
+        <address>3F C21 Zone, 30-23, Seowonseo-ro, Seowon-gu, Cheongju-si, Chungcheongbuk-do, Republic of Korea</address>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="contact">
+    <div class="wrap">
+      <h2>문의</h2>
+      <p class="plain" style="margin-bottom:32px">제품, 협력, 그 밖의 문의는 이메일로 보내 주세요.</p>
+      <div><a class="mail" href="mailto:contact@dayloop.kr">contact@dayloop.kr</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      데이루프 주식회사 · 대표자 박세홍<br>
+      충청북도 청주시 서원구 서원서로 30-23, 3층 씨21존(모충동)<br>
+      © 2026 dayloop Inc.
+    </div>
+    <img src="logo-white.svg" alt="DAYLOOP" width="100" height="18">
+  </div>
+</footer>
+
+</body>
+</html>
