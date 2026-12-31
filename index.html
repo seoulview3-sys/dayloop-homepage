@@ -4,90 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>데이루프 주식회사</title>
-<meta name="claude:search" content="데이루프 주식회사(dayloop Inc.) 회사 홈페이지 초안. 의원용 전자차트(EMR) 데이루프 소개, 회사 정보, 전자공고, 문의처를 한 페이지에 담았다. 처음부터 끝까지 검정 바탕에 굵고 큰 제목과 작은 본문을 왼쪽 정렬로 놓은 우주 기업 느낌의 회사 소개 페이지다. Company website draft, landing page.">
+<meta name="claude:search" content="데이루프 주식회사(dayloop Inc.) 회사 홈페이지 초안. 의원용 전자차트(EMR) 데이루프 소개, 회사 정보, 전자공고, 문의처를 한 페이지에 담았다. 처음부터 끝까지 검정 바탕에 굵고 큰 제목과 작은 본문을 왼쪽 정렬로 놓은 우주 기업 느낌의 회사 소개 페이지다. 첫 화면 한 장에 회사 소개와 문의 버튼이 함께 보이는 새 안. Company website draft, landing page.">
 <meta name="description" content="데이루프 주식회사는 의원에서 쓰는 전자차트(EMR) 데이루프를 만드는 소프트웨어 회사입니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 배치 생각: 스페이스X처럼 처음부터 끝까지 검정. 굵고 큰 제목, 작고 또렷한 본문, 영문·숫자는 DIN 계열 글자체. 왼쪽 정렬. 장식 없음. 한 가지 모습만 쓴다. */
+/* 배치 생각: 검정·굵은 제목 결은 그대로. 고급스러움은 덜어내는 데서 나온다 — 첫 화면은 로고 하나가 화면 폭을 다 쓰고, 그 아래 한 줄과 버튼 하나. 여백은 넉넉히, 선은 가늘게, 움직임은 느긋하지만 한 번만. 가장 중요한 것(무슨 회사인지·지금 상태·연락처)이 첫 장에 다 있다. */
 :root {
   --black: #000000;
   --text: #f0f0fa;
-  --dim: #a3a3ad;
-  --line: #24242a;
+  --dim: #9a9aa6;
+  --line: #1f1f25;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
   --font: "Barlow", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--black); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  margin: 0;
-  background: var(--black);
-  color: var(--text);
-  font-family: var(--font);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.7;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  -webkit-font-smoothing: antialiased;
-}
-h1, h2, p, dl, dd { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--black); scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--black); color: var(--text); font-family: var(--font); font-size: 1rem; font-weight: 400; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, p, dl, dd, ul, li { margin: 0; padding: 0; }
+ul { list-style: none; }
 a { color: inherit; }
-a:focus-visible { outline: 1px solid var(--text); outline-offset: 5px; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+a:focus-visible { outline: 1px solid var(--text); outline-offset: 6px; }
+::selection { background: var(--text); color: var(--black); }
+.wrap { max-width: 90rem; margin: 0 auto; padding: 0 4rem; }
+
+/* 위에 붙는 띠: 첫 화면에서는 투명, 내려가면 반투명 + 작은 로고 */
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 10; border-bottom: 1px solid transparent; transition: background-color 300ms ease, border-color 300ms ease; }
+.bar.on { background: rgba(0,0,0,0.62); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-bottom-color: rgba(255,255,255,0.08); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; min-height: 4.75rem; }
+.top .home { display: block; padding: 0.5rem 0; opacity: 0; transform: translateY(0.25rem); transition: opacity 300ms ease, transform 300ms var(--ease-out); pointer-events: none; }
+.bar.on .home { opacity: 1; transform: none; pointer-events: auto; }
+.top .home img { display: block; height: 1rem; width: auto; }
+.nav { display: flex; gap: 2.5rem; margin-left: auto; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; }
+.nav a { text-decoration: none; padding: 0.5rem 0; color: var(--dim); transition: color 200ms ease; }
 
 /* 첫 화면 */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; min-height: 88px; }
-.top .home img { display: block; height: 20px; width: auto; }
-.nav { display: flex; gap: 36px; flex-wrap: wrap; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; }
-.nav a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
-.nav a:hover { border-bottom-color: var(--text); }
-.stage { padding: 150px 0 120px; }
-.stage img { width: min(760px, 100%); height: auto; display: block; }
-.stage h1 { margin-top: 110px; font-size: clamp(34px, 5vw, 60px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-.stage p { margin-top: 18px; max-width: 30em; }
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 38%, #101016 0%, #000 62%); pointer-events: none; }
+.hero .wrap { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding-top: 4.75rem; padding-bottom: 3.5rem; }
+.hero .mark { flex: 1; display: flex; align-items: center; padding: 3rem 0; }
+.hero .mark img { width: 100%; height: auto; display: block; }
+.hero .foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 4rem; align-items: end; padding-top: 2.25rem; position: relative; }
+.hero .foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255,255,255,0.16); transform-origin: left; }
+.hero h1 { font-size: clamp(1.75rem, 3.4vw, 3.25rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; }
+.hero .side p { color: var(--dim); max-width: 26em; }
+.hero .side p b { color: var(--text); font-weight: 400; }
+.hero .side .cta { margin-top: 1.75rem; }
+
+/* 글자 버튼: 밑줄과 화살표 */
+.cta { display: inline-flex; align-items: center; gap: 0.875rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; padding: 0.875rem 0; position: relative; transition: transform 160ms var(--ease-out); overflow-wrap: anywhere; }
+.cta::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--text); transform-origin: right; transition: transform 400ms var(--ease-io); }
+.cta .arr { display: inline-block; width: 1.5rem; height: 1px; background: currentColor; position: relative; transition: width 300ms var(--ease-out); flex: none; }
+.cta .arr::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.cta:active { transform: scale(0.97); }
 
 /* 본문 */
 .row { border-top: 1px solid var(--line); }
-.row .wrap { padding-top: 120px; padding-bottom: 120px; }
-.row h2 { font-size: clamp(30px, 4.2vw, 50px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 28px; }
-.say, .plain, .note { max-width: 34em; }
-.say + .say, .plain + .plain, .say + .note { margin-top: 14px; }
+.row .wrap { padding-top: 9rem; padding-bottom: 9rem; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem 4rem; align-items: start; }
+.row h2 { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); line-height: 2.6; }
+.big { font-size: clamp(1.75rem, 3.6vw, 3.5rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; max-width: 16em; }
+.big + .plain, .big + .note { margin-top: 2.25rem; }
+.plain, .note { max-width: 34em; }
+.plain + .plain, .plain + .note { margin-top: 0.875rem; }
 .note, .fine { color: var(--dim); }
-.fine { font-size: 14px; }
+.fine { font-size: 0.875rem; }
 
-.facts { max-width: 720px; border-top: 1px solid var(--line); }
-.facts div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 2px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.facts dt { color: var(--dim); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.95; }
+.steps { display: flex; flex-wrap: wrap; margin-top: 3rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps li { flex: 1 1 0; min-width: 6.5em; padding: 1.25rem 0; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.steps + .note { margin-top: 2rem; }
 
-address { font-style: normal; margin-top: 18px; color: var(--dim); font-size: 14px; letter-spacing: 0.02em; max-width: 40em; }
+.facts { border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 0.125rem 1.5rem; padding: 1.375rem 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--dim); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; line-height: 2.15; }
+.facts dd { font-variant-numeric: tabular-nums; }
 
-.mail { display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--text); padding: 16px 34px; overflow-wrap: anywhere; }
-.mail:hover { background: var(--text); color: var(--black); }
+address { font-style: normal; margin-top: 1.5rem; color: var(--dim); font-size: 0.875rem; letter-spacing: 0.02em; max-width: 40em; }
+
+.mailbig { display: inline-block; font-size: clamp(1.75rem, 5.2vw, 5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; text-decoration: none; position: relative; padding-bottom: 0.12em; overflow-wrap: anywhere; transition: transform 160ms var(--ease-out); }
+.mailbig::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--text); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-io); }
+.mailbig:active { transform: scale(0.985); }
+.mailbig + .plain { margin-top: 1.75rem; color: var(--dim); }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover { color: var(--text); }
+  .cta:hover::after { transform: scaleX(0); }
+  .cta:hover .arr { width: 2.5rem; }
+  .mailbig:hover::after { transform: scaleX(1); }
+}
 
 footer { border-top: 1px solid var(--line); color: var(--dim); }
-footer .wrap { padding-top: 44px; padding-bottom: 56px; font-size: 13px; letter-spacing: 0.04em; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-footer img { height: 16px; width: auto; display: block; }
+footer .wrap { padding-top: 3rem; padding-bottom: 3.5rem; font-size: 0.8125rem; letter-spacing: 0.02em; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+footer img { height: 1rem; width: auto; display: block; opacity: 0.8; }
 
-@media (max-width: 760px) {
-  .wrap { padding: 0 22px; }
-  .top { min-height: 68px; padding: 10px 0; }
-  .nav { gap: 22px; font-size: 13px; }
-  .stage { padding: 84px 0 80px; }
-  .stage h1 { margin-top: 64px; }
-  .row .wrap { padding-top: 76px; padding-bottom: 76px; }
-  .facts div { grid-template-columns: 5.5em minmax(0, 1fr); }
+/* 움직임. 첫 화면: 로고가 왼쪽에서 드러나고, 선이 그어지고, 글이 올라온다. 한 번만. */
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); opacity: 0.2; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.hero .mark img { animation: wipe 1400ms var(--ease-io) 100ms both; }
+.hero .foot::before { animation: draw 1100ms var(--ease-io) 700ms both; }
+.hero h1 { animation: rise 800ms var(--ease-out) 1000ms both; }
+.hero .side { animation: rise 800ms var(--ease-out) 1120ms both; }
+.nav { animation: fade 800ms ease 1200ms both; }
+
+.js .row .rv { opacity: 0; transform: translateY(1.25rem); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.js .row.in .rv { opacity: 1; transform: none; }
+.js .row.in .rv:nth-child(2) { transition-delay: 70ms; }
+.js .row.in .rv:nth-child(3) { transition-delay: 140ms; }
+.js .row.in .rv:nth-child(4) { transition-delay: 210ms; }
+.js .row h2 { opacity: 0; transition: opacity 700ms ease; }
+.js .row.in h2 { opacity: 1; }
+.js .steps li { opacity: 0; transform: translateY(0.5rem); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
+.js .row.in .steps li { opacity: 1; transform: none; }
+.js .row.in .steps li:nth-child(1) { transition-delay: 250ms; }
+.js .row.in .steps li:nth-child(2) { transition-delay: 320ms; }
+.js .row.in .steps li:nth-child(3) { transition-delay: 390ms; }
+.js .row.in .steps li:nth-child(4) { transition-delay: 460ms; }
+.js .row.in .steps li:nth-child(5) { transition-delay: 530ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero .mark img, .hero .foot::before, .hero h1, .hero .side, .nav { animation: none; }
+  .js .row .rv, .js .row h2, .js .steps li { opacity: 1; transform: none; transition: none; }
+  .cta:active, .mailbig:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) { .bar.on { background: var(--black); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+@media (max-width: 820px) {
+  .wrap { padding: 0 1.5rem; }
+  .top { min-height: 3.75rem; }
+  .nav { gap: 1.375rem; font-size: 0.75rem; letter-spacing: 0.1em; }
+  .hero .wrap { padding-top: 3.75rem; padding-bottom: 2.5rem; }
+  .hero .foot { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1.75rem; }
+  .row .wrap { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 5.5rem; padding-bottom: 5.5rem; }
+  .row h2 { line-height: 1.6; }
+  .steps li { flex: 1 1 33%; }
+  .facts div { grid-template-columns: 5.5em minmax(0, 1fr); padding: 1.125rem 0; }
 }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<header class="hero" id="top">
+<div class="bar" id="bar">
   <div class="wrap">
     <div class="top">
-      <a class="home" href="#top" aria-label="데이루프 처음으로"><img src="logo-white.svg" alt="DAYLOOP" width="111" height="20"></a>
+      <a class="home" href="#top" aria-label="데이루프 처음으로"><img src="logo-white.svg" alt="DAYLOOP" width="89" height="16"></a>
       <nav class="nav" aria-label="주요 메뉴">
         <a href="#product">제품</a>
         <a href="#company">회사</a>
@@ -95,10 +159,18 @@ footer img { height: 16px; width: auto; display: block; }
         <a href="#contact">문의</a>
       </nav>
     </div>
-    <div class="stage">
-      <img src="logo-white.svg" alt="DAYLOOP" width="1725" height="310">
-      <h1>병원의 하루를 하나의 흐름으로</h1>
-      <p>데이루프는 의원에서 쓰는 전자차트(EMR)를 만드는 회사입니다.</p>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="mark"><img src="logo-white.svg" alt="DAYLOOP" width="1725" height="310"></div>
+    <div class="foot">
+      <h1>병원의 하루를<br>하나의 흐름으로</h1>
+      <div class="side">
+        <p><b>데이루프는 의원에서 쓰는 전자차트(EMR)를 만드는 회사입니다.</b> 지금 개발하고 있으며, 아직 출시 전입니다.</p>
+        <a class="cta" href="mailto:contact@dayloop.kr">문의하기<span class="arr" aria-hidden="true"></span></a>
+      </div>
     </div>
   </div>
 </header>
@@ -108,9 +180,11 @@ footer img { height: 16px; width: auto; display: block; }
     <div class="wrap">
       <h2>제품</h2>
       <div>
-        <p class="say">데이루프는 의원에서 쓰는 전자차트(EMR)입니다.</p>
-        <p class="say">접수, 진료 기록, 처방, 수납, 청구. 병원의 하루에 필요한 일을 한 프로그램 안에서 끊기지 않게 잇습니다.</p>
-        <p class="note">지금 개발하고 있는 제품입니다. 아직 판매하거나 제공하고 있지 않습니다. 출시 일정이 정해지면 이 홈페이지에 알리겠습니다.</p>
+        <p class="big rv">병원의 하루에 필요한 일을 한 프로그램 안에서 끊기지 않게 잇습니다.</p>
+        <ul class="steps" aria-label="데이루프가 잇는 일">
+          <li>접수</li><li>진료 기록</li><li>처방</li><li>수납</li><li>청구</li>
+        </ul>
+        <p class="note rv">데이루프는 의원에서 쓰는 전자차트(EMR)입니다. 지금 개발하고 있는 제품이며, 아직 판매하거나 제공하고 있지 않습니다. 출시 일정이 정해지면 이 홈페이지에 알리겠습니다.</p>
       </div>
     </div>
   </section>
@@ -119,8 +193,9 @@ footer img { height: 16px; width: auto; display: block; }
     <div class="wrap">
       <h2>만드는 사람</h2>
       <div>
-        <p class="plain">진료하는 의사와 개발자가 함께 만듭니다. 진료실에서 실제로 불편했던 일부터 고칩니다.</p>
-        <p class="plain">환자 정보를 다루는 프로그램인 만큼, 관련 법과 기준을 지키는 일을 가장 앞에 둡니다.</p>
+        <p class="big rv">진료하는 의사와 개발자가 함께 만듭니다.</p>
+        <p class="plain rv">진료실에서 실제로 불편했던 일부터 고칩니다.</p>
+        <p class="plain rv">환자 정보를 다루는 프로그램인 만큼, 관련 법과 기준을 지키는 일을 가장 앞에 둡니다.</p>
       </div>
     </div>
   </section>
@@ -128,7 +203,7 @@ footer img { height: 16px; width: auto; display: block; }
   <section class="row" id="company">
     <div class="wrap">
       <h2>회사</h2>
-      <dl class="facts">
+      <dl class="facts rv">
         <div><dt>상호</dt><dd>데이루프 주식회사 (dayloop Inc.)</dd></div>
         <div><dt>대표자</dt><dd>박세홍</dd></div>
         <div><dt>설립일</dt><dd>2026년 12월 11일</dd></div>
@@ -142,8 +217,8 @@ footer img { height: 16px; width: auto; display: block; }
     <div class="wrap">
       <h2>공고</h2>
       <div>
-        <p class="plain">지금 올라와 있는 공고가 없습니다.</p>
-        <p class="plain fine">데이루프 주식회사의 공고는 정관 제4조에 따라 이 홈페이지에 올립니다. 전산장애 등 부득이한 사유로 홈페이지에 공고할 수 없을 때는 아시아경제신문에 올립니다.</p>
+        <p class="big rv">지금 올라와 있는 공고가 없습니다.</p>
+        <p class="plain fine rv">데이루프 주식회사의 공고는 정관 제4조에 따라 이 홈페이지에 올립니다. 전산장애 등 부득이한 사유로 홈페이지에 공고할 수 없을 때는 아시아경제신문에 올립니다.</p>
       </div>
     </div>
   </section>
@@ -152,9 +227,9 @@ footer img { height: 16px; width: auto; display: block; }
     <div class="wrap">
       <h2>English</h2>
       <div>
-        <p class="plain">dayloop Inc. is a software company based in Cheongju, Republic of Korea, founded in December 2026. We are building dayloop, an electronic medical record (EMR) system for clinics in Korea. It covers patient reception, charting, prescriptions, payment and insurance claims in one flow.</p>
-        <p class="plain">The product is under development and has not been released yet.</p>
-        <address>3F C21 Zone, 30-23, Seowonseo-ro, Seowon-gu, Cheongju-si, Chungcheongbuk-do, Republic of Korea</address>
+        <p class="plain rv">dayloop Inc. is a software company based in Cheongju, Republic of Korea, founded in December 2026. We are building dayloop, an electronic medical record (EMR) system for clinics in Korea. It covers patient reception, charting, prescriptions, payment and insurance claims in one flow.</p>
+        <p class="plain rv">The product is under development and has not been released yet.</p>
+        <address class="rv">3F C21 Zone, 30-23, Seowonseo-ro, Seowon-gu, Cheongju-si, Chungcheongbuk-do, Republic of Korea</address>
       </div>
     </div>
   </section>
@@ -162,8 +237,10 @@ footer img { height: 16px; width: auto; display: block; }
   <section class="row" id="contact">
     <div class="wrap">
       <h2>문의</h2>
-      <p class="plain" style="margin-bottom:32px">제품, 협력, 그 밖의 문의는 이메일로 보내 주세요.</p>
-      <div><a class="mail" href="mailto:contact@dayloop.kr">contact@dayloop.kr</a></div>
+      <div>
+        <a class="mailbig rv" href="mailto:contact@dayloop.kr">contact@dayloop.kr</a>
+        <p class="plain rv">제품, 협력, 그 밖의 문의는 이메일로 보내 주세요.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -175,9 +252,24 @@ footer img { height: 16px; width: auto; display: block; }
       충청북도 청주시 서원구 서원서로 30-23, 3층 씨21존(모충동)<br>
       © 2026 dayloop Inc.
     </div>
-    <img src="logo-white.svg" alt="DAYLOOP" width="100" height="18">
+    <img src="logo-white.svg" alt="DAYLOOP" width="89" height="16">
   </div>
 </footer>
 
+<script>
+(function () {
+  var rows = document.querySelectorAll('.row');
+  var bar = document.getElementById('bar');
+  var hero = document.getElementById('top');
+  if (!('IntersectionObserver' in window)) { rows.forEach(function (r) { r.classList.add('in'); }); bar.classList.add('on'); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -15% 0px' });
+  rows.forEach(function (r) { io.observe(r); });
+  new IntersectionObserver(function (es) {
+    bar.classList.toggle('on', !es[0].isIntersecting);
+  }, { rootMargin: '-80px 0px 0px 0px', threshold: 0.12 }).observe(hero);
+})();
+</script>
 </body>
 </html>
